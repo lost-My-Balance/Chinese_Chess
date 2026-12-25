@@ -18,6 +18,10 @@ struct playerMovement{
 
 };
 
+void selectPlayerPosition()
+{
+}
+
 std::optional<char> getInput(Player& player)
 {
     char movePeice {};
@@ -55,7 +59,7 @@ void setInputPlayer1( Grid& grid, Player& playerPeice, Player_1_Position& player
     if (movePeice == 's' && playerPeice.getPlayer1Peice() == 'X')
     {
 	Player_1_Position emptySpace {playerPos};
-	++playerPos.position1.first;
+	++playerPos.position4.first;
 	grid.setEmptySpaceP1(emptySpace);	
     } 
 }

@@ -35,7 +35,7 @@ static const char m_player2Peice {'O'};
 	
     public:
 
-	char getPlayer1Peice()
+char getPlayer1Peice()
 	{return m_player1Peice;}
 
 	char getPlayer2Peice()	
@@ -53,11 +53,19 @@ static const char m_player2Peice {'O'};
 	void printPlayerPeice2()
 	{std::cout << "You are player " << m_playerName2 <<  " and your peice is " << m_player2Peice <<'\n';}
 	
+	 
+
 	void selectPlayerPosition()
 	{
+	    std::cout << "Select your position: ";
+	  //  std::cin >> Player_1_Position;
 
 	}
 	
 };
+
+char getPlayerPositionLetter();
+int getPlayerPositionNum();
+std::istream& operator >> (std::istream& in, Player_1_Position& playerPos);
 
 #endif
