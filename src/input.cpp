@@ -6,29 +6,26 @@
 #include <utility>
 #include "player.h"
 
-struct Player_1_Position;
-struct Player_2_Position;
+
+struct PositionModifier;
 
 struct playerMovement{
     
-    char forward {'w'};
-    char forawrdOpp {'s'};
-    char left {'a'};
-    char right {'d'};
+    std::pair<char,char> forward {'w','W'};
+    std::pair<char,char> forwardOpp {'s','S'};
+    std::pair<char,char> left {'a','A'};
+    std::pair<char,char> right {'d','D'};
 
 };
 
-void selectPlayerPosition()
-{
-}
-
-std::optional<char> getInput(Player& player)
+static const playerMovement direction {};
+std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col)
 {
     char movePeice {};
     
     do{
-	std::cout << "Enter your move (W to move forward for 0s, S to move forward for Xs, A to move left, D to move right, or q to abstain move.): \n";
-    std::cin >> movePeice;
+	std::cout << "\nEnter your move (W to move forward  S to move forward , A to move left, D to move right, or q to abstain move.): \n";
+	std::cin >> movePeice;
 
 	if (clearFailedInput(movePeice) || hasUnextractedInput())
 	{
@@ -36,48 +33,59 @@ std::optional<char> getInput(Player& player)
 	    ignoreLine();
 	    continue;
 	}
-	    switch (movePeice)
+	if(movePeice == 'w' || movePeice == 'W')
+	{
+	    if(grid(row+1,col) == 'X' || grid(row+1,col) == 'O')
 	    {
-		case 'w':
-		    return 'w';
-		case 'a':
-		    return 'a';
-		case 's':
-		    return 's';
-		case 'd':
-		    return 'd';
-		default:
-		    return '?';
+		grid(row+2,col) = grid(row,col);
+		grid(row,col) = '.';
+		return {};
 	    }
+	    else
+	    {
+		grid(row+1,col) = grid(row,col);
+		grid(row,col) = '.';
+		return {};
+	    }
+		
 	}
-    while (movePeice != 'q');
+    }
+	while(movePeice != 'q');
     return {};
 }
-void setInputPlayer1( Grid& grid, Player& playerPeice, Player_1_Position& playerPos)
-{
-    std::optional<char> movePeice {getInput(playerPeice)};
-    if (movePeice == 's' && playerPeice.getPlayer1Peice() == 'X')
-    {
-	Player_1_Position emptySpace {playerPos};
-	++playerPos.position4.first;
-	grid.setEmptySpaceP1(emptySpace);	
-    } 
-}
 
-void setInputPlayer2( Grid& grid, Player& playerPeice, Player_2_Position& playerPos)
+std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& col)
 {
-    std::optional<char> movePeice {getInput(playerPeice)};
-    if (movePeice == 'w' && playerPeice.getPlayer2Peice() == 'O')
-    {
-	Player_2_Position emptySpace {playerPos};
-	--playerPos.position1.first;
-	grid.setEmptySpaceP2(emptySpace);	
-    } 
-}
-
-
-void gameLoop(Player_1_Position& player1_pos, Player_2_Position& player2_pos, Grid& grid, Player& player1, Player& player2)
-{
+    char movePeice {};
     
-    
+    do{
+	std::cout << "\nEnter your move (W to move forward for 0s, S to move forward for Xs, A to move left, D to move right, or q to abstain move.): \n";
+	std::cin >> movePeice;
+
+	if (clearFailedInput(movePeice) || hasUnextractedInput())
+	{
+	    std::cout << "Invalid input. Try again.\n";
+	    ignoreLine();
+	    continue;
+	}
+	if(movePeice == 'w' || movePeice == 'W')
+	{
+	    if(grid(row-1,col) == 'X' || grid(row-1,col) == 'O')
+	    {
+		grid(row-2,col) = grid(row,col);
+		grid(row,col) = '.';
+		return {};
+	    }
+	    else
+	    {
+		grid(row-1,col) = grid(row,col);
+		grid(row,col) = '.';
+		return {};
+	    }
+		
+	}
+    }
+	while(movePeice != 'q');
+    return {};
 }
+

@@ -4,68 +4,90 @@
 #include <iostream>
 #include <string_view>
 #include <utility>
+#include "grid.h"
 
 class Grid;
 
-struct Player_1_Position
-{
-    std::pair<int,int> position1 {0,2};
-    std::pair<int,int> position2 {0,3};
-    std::pair<int,int> position3 {0,4};
-    std::pair<int,int> position4 {1,2};
-    std::pair<int,int> position5 {1,3};
-    std::pair<int,int> position6 {1,4};
-};
-struct Player_2_Position
-{
-    std::pair<int,int> position1 {5,2};
-    std::pair<int,int> position2 {5,3};
-    std::pair<int,int> position3 {5,4};
-    std::pair<int,int> position4 {6,2};
-    std::pair<int,int> position5 {6,3};
-    std::pair<int,int> position6 {6,4};
-};
 class Player{
     private:
 
-static const char m_player1Peice {'X'};
-static const char m_player2Peice {'O'};
-	std::string m_playerName1 {};
-	std::string m_playerName2 {};
+char m_player1Peice_1 {'X'};
+char m_player1Peice_2 {'X'};
+char m_player1Peice_3 {'X'};
+char m_player1Peice_4 {'X'};
+char m_player1Peice_5 {'X'};
+char m_player1Peice_6 {'X'};
+char m_player2Peice_1 {'O'};
+char m_player2Peice_2 {'O'};
+char m_player2Peice_3 {'O'};
+char m_player2Peice_4 {'O'};
+char m_player2Peice_5 {'O'};
+char m_player2Peice_6 {'O'};
+std::string m_playerName1 {};
+std::string m_playerName2 {};
 	
+
     public:
 
-char getPlayer1Peice()
-	{return m_player1Peice;}
+char selectPosition_1(Player& player1, Grid& grid);
+char selectPosition_2(Player& player2, Grid& grid);
+    
+friend class Grid;
 
-	char getPlayer2Peice()	
-	{return m_player2Peice;}
+void setPlayerPosition(Player& player1, Player& player2, Grid& grid);
 
-	void setPlayerName1(std::string_view playerName1)	
-	{m_playerName1 = playerName1;}
+char getPlayer1Peice_1()
+{return m_player1Peice_1;}
+char getPlayer1Peice_2()
+{return m_player1Peice_2;}
+char getPlayer1Peice_3()
+{return m_player1Peice_3;}
+char getPlayer1Peice_4()
+{return m_player1Peice_4;}
+char getPlayer1Peice_5()
+{return m_player1Peice_5;}
+char getPlayer1Peice_6()
+{return m_player1Peice_6;}
 
-	void setPlayerName2(std::string_view playerName2)	
-	{m_playerName2 = playerName2;}
+char getPlayer2Peice_1()	
+{return m_player2Peice_1;}
+char getPlayer2Peice_2()	
+{return m_player2Peice_2;}
+char getPlayer2Peice_3()	
+{return m_player2Peice_3;}
+char getPlayer2Peice_4()	
+{return m_player2Peice_4;}
+char getPlayer2Peice_5()	
+{return m_player2Peice_5;}
+char getPlayer2Peice_6()	
+{return m_player2Peice_6;}
 
-	void printPlayerPeice1()
-	{std::cout << "You are player " << m_playerName1 <<  " and your peice is " << m_player1Peice <<'\n';}
+void setPlayerName1(std::string_view playerName1)	
+{m_playerName1 = playerName1;}
 
-	void printPlayerPeice2()
-	{std::cout << "You are player " << m_playerName2 <<  " and your peice is " << m_player2Peice <<'\n';}
+void setPlayerName2(std::string_view playerName2)	
+{m_playerName2 = playerName2;}
+
+void printPlayerPeice1()
+{std::cout << "You are player 1 " << m_playerName1 <<  " and your peice is " << m_player1Peice_1 <<'\n' << '\n';}
+
+void printPlayerPeice2()
+{std::cout << "You are player 2 " << m_playerName2 <<  " and your peice is " << m_player2Peice_1 <<'\n'<< '\n';}
 	
 	 
 
-	void selectPlayerPosition()
+/*	void selectPlayer1Position(PlayerPosition::Player_1_Position& playerPos)
 	{
 	    std::cout << "Select your position: ";
-	  //  std::cin >> Player_1_Position;
-
+	    std::cin >> playerPos;
+	}
+	void selectPlayer2Position(PlayerPosition::Player_2_Position& playerPos)
+	{
+	    std::cout << "Select your position: ";
+	    std::cin >> playerPos;
 	}
 	
+	*/
 };
-
-char getPlayerPositionLetter();
-int getPlayerPositionNum();
-std::istream& operator >> (std::istream& in, Player_1_Position& playerPos);
 
 #endif

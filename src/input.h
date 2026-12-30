@@ -12,12 +12,16 @@
 
 struct Player_1_Position;
 struct Player_2_Position;
+struct PositionModifier;
 
 struct playerMovement;
-std::optional<char> getInput(Player& player);
+
+std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col);
+std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& col);
+
+std::pair<char,int>selectPosition();
 
 void setInputPlayer2( Grid& grid, Player& playerPeice, Player_2_Position& playerPos);
-void setInputPlayer1( Grid& grid, Player& playerPeice, Player_1_Position& playerPos);
+void setInputPlayer1( Grid& grid, Player& player1, Player_1_Position& playerPos);
 
-void gameLoop(Player_1_Position& player1_pos, Player_2_Position& player2_pos, Grid& grid, Player& player1, Player& player2);
 #endif

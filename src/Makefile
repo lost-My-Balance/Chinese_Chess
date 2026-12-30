@@ -136,6 +136,30 @@ ChineseChess/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/build
 .PHONY : ChineseChess/fast
 
+gameState.o: gameState.cpp.o
+.PHONY : gameState.o
+
+# target to build an object file
+gameState.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/gameState.cpp.o
+.PHONY : gameState.cpp.o
+
+gameState.i: gameState.cpp.i
+.PHONY : gameState.i
+
+# target to preprocess a source file
+gameState.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/gameState.cpp.i
+.PHONY : gameState.cpp.i
+
+gameState.s: gameState.cpp.s
+.PHONY : gameState.s
+
+# target to generate assembly for a file
+gameState.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/gameState.cpp.s
+.PHONY : gameState.cpp.s
+
 grid.o: grid.cpp.o
 .PHONY : grid.o
 
@@ -159,6 +183,54 @@ grid.s: grid.cpp.s
 grid.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/grid.cpp.s
 .PHONY : grid.cpp.s
+
+input.o: input.cpp.o
+.PHONY : input.o
+
+# target to build an object file
+input.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/input.cpp.o
+.PHONY : input.cpp.o
+
+input.i: input.cpp.i
+.PHONY : input.i
+
+# target to preprocess a source file
+input.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/input.cpp.i
+.PHONY : input.cpp.i
+
+input.s: input.cpp.s
+.PHONY : input.s
+
+# target to generate assembly for a file
+input.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/input.cpp.s
+.PHONY : input.cpp.s
+
+invalidInput.o: invalidInput.cpp.o
+.PHONY : invalidInput.o
+
+# target to build an object file
+invalidInput.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/invalidInput.cpp.o
+.PHONY : invalidInput.cpp.o
+
+invalidInput.i: invalidInput.cpp.i
+.PHONY : invalidInput.i
+
+# target to preprocess a source file
+invalidInput.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/invalidInput.cpp.i
+.PHONY : invalidInput.cpp.i
+
+invalidInput.s: invalidInput.cpp.s
+.PHONY : invalidInput.s
+
+# target to generate assembly for a file
+invalidInput.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/invalidInput.cpp.s
+.PHONY : invalidInput.cpp.s
 
 main.o: main.cpp.o
 .PHONY : main.o
@@ -184,6 +256,54 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+player.o: player.cpp.o
+.PHONY : player.o
+
+# target to build an object file
+player.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/player.cpp.o
+.PHONY : player.cpp.o
+
+player.i: player.cpp.i
+.PHONY : player.i
+
+# target to preprocess a source file
+player.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/player.cpp.i
+.PHONY : player.cpp.i
+
+player.s: player.cpp.s
+.PHONY : player.s
+
+# target to generate assembly for a file
+player.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/player.cpp.s
+.PHONY : player.cpp.s
+
+session.o: session.cpp.o
+.PHONY : session.o
+
+# target to build an object file
+session.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/session.cpp.o
+.PHONY : session.cpp.o
+
+session.i: session.cpp.i
+.PHONY : session.i
+
+# target to preprocess a source file
+session.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/session.cpp.i
+.PHONY : session.cpp.i
+
+session.s: session.cpp.s
+.PHONY : session.s
+
+# target to generate assembly for a file
+session.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ChineseChess.dir/build.make CMakeFiles/ChineseChess.dir/session.cpp.s
+.PHONY : session.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -194,12 +314,27 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... ChineseChess"
+	@echo "... gameState.o"
+	@echo "... gameState.i"
+	@echo "... gameState.s"
 	@echo "... grid.o"
 	@echo "... grid.i"
 	@echo "... grid.s"
+	@echo "... input.o"
+	@echo "... input.i"
+	@echo "... input.s"
+	@echo "... invalidInput.o"
+	@echo "... invalidInput.i"
+	@echo "... invalidInput.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... player.o"
+	@echo "... player.i"
+	@echo "... player.s"
+	@echo "... session.o"
+	@echo "... session.i"
+	@echo "... session.s"
 .PHONY : help
 
 

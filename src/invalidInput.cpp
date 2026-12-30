@@ -3,9 +3,26 @@
 #include <limits>
 #include "invalidInput.h"
 
+bool isValidindex(const char& col,int& row)
+{
+    {
+	int colInt{col - 'A'};
+	int rowSubOne { row - 1};
+	if(colInt < 7 && row < 7)
+	{
+	    return true;
+	}
+	return false;
+    }
+}
+
 bool isLetter (const char& userInput)
 {
-    return std::isalpha(static_cast<unsigned char>(userInput));
+    if(userInput == 'w'||userInput == 'W'||userInput == 'a'||userInput == 'A'||userInput == 's'||userInput == 'S'||userInput == 'd'||userInput == 'D')
+    {
+	return true;
+    }
+    return false;
 }
 void ignoreLine()
 {
@@ -14,6 +31,15 @@ void ignoreLine()
 bool clearFailedInput(const char& letter)
 {
     if (!std::cin || !isLetter(letter))
+    {
+	std::cin.clear();
+	return true;
+    }
+    return false;
+}
+bool clearFailedInputIndex(const char& col, int& row)
+{
+    if (!std::cin || !isValidindex(col,row))
     {
 	std::cin.clear();
 	return true;

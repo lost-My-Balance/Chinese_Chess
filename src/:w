@@ -1,0 +1,13 @@
+#include <iostream>
+#include "grid.h"
+#include <cassert>
+
+
+char& Grid::operator()( int row, char col)
+{
+    int colInt{col - 'A'};
+    int rowSubOne {row-1};
+    assert(colInt < 7 && "Out of bounds");
+    assert(rowSubOne < 7 && "Out of bounds");
+    return m_grid[rowSubOne][colInt];
+}

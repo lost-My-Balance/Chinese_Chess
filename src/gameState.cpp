@@ -28,7 +28,9 @@ void setPlayer2(Player& player2)
     player2.setPlayerName2(playerName);
     player2.printPlayerPeice2();
 }
-void GameState::gameSession()
+
+
+void GameState::gameSetup()
 {
     Player player1 {};
     setPlayer1(player1);
@@ -37,23 +39,27 @@ void GameState::gameSession()
     setPlayer2(player2);
 
     Grid grid {};
-    Player_1_Position player1_pos {};
-    Player_2_Position player2_pos{};
-    
-    grid.gridUpdate(player1_pos,player2_pos,player1,player2, grid);
+    grid.setValidPositions();
 
+    player1.setPlayerPosition(player1,player2,grid);
     grid.printGrid();
 
-    setInputPlayer1(grid,player1,player1_pos);
-
-    grid.gridUpdate(player1_pos,player2_pos,player1,player2, grid);
+    gameLoop(player1,player2,grid);
     
+}
+
+
+void GameState::gameSession()
+{ 
+    gameSetup();
+}
+void GameState::gameLoop(Player& player1, Player& player2, Grid& grid)
+{
+    while (true)
+    {
+    player1.selectPosition_1(player1, grid);
     grid.printGrid();
-
-    setInputPlayer2(grid,player1,player2_pos);
-
-    grid.gridUpdate(player1_pos,player2_pos,player1,player2, grid);
-    
+    player2.selectPosition_2(player2,grid);
     grid.printGrid();
-    
+    }
 }
