@@ -5,15 +5,13 @@
 
 bool isValidindex(const char& col,int& row)
 {
-    {
 	int colInt{col - 'A'};
 	int rowSubOne { row - 1};
-	if(colInt < 7 && row < 7)
+	if(colInt < 7 && rowSubOne < 7)
 	{
 	    return true;
 	}
 	return false;
-    }
 }
 
 bool isLetter (const char& userInput)

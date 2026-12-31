@@ -16,8 +16,8 @@ struct PositionModifier;
 
 struct playerMovement;
 
-std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col);
-std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& col);
+std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& upperCol, std::optional<char>& abstain);
+std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& upperCol, std::optional<char>& abstain);
 
 std::pair<char,int>selectPosition();
 

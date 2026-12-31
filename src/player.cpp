@@ -33,44 +33,70 @@ char Player::selectPosition_1(Player& player1, Grid& grid)
     std::cout << "\nSelect position player 1: ";
     int row {};
     char col {};
+    std::optional<char> abstain {};
+    std::optional<char> input {};
     std::cin >> col >> row;
-    if (clearFailedInputIndex(col,row) || hasUnextractedInput())
+    char upperCol {static_cast<char>(std::toupper(static_cast<unsigned char>(col)))};
+    if (clearFailedInputIndex(upperCol,row) || hasUnextractedInput())
     {
 	std::cout << "Invalid input. Try again.\n";
 	ignoreLine();
 	continue;
     }
-    char upperCol {static_cast<char>(std::toupper(static_cast<unsigned char>(col)))};
     
     if(grid(row,upperCol) == grid(1,'C')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input = getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_1();
     }
     if(grid(row,upperCol) == grid(1,'D')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input = getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_2();
     }
     if(grid(row,upperCol) == grid(1,'E')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input = getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_3();
     }
     if(grid(row,upperCol) == grid(2,'C')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input =	getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_4();
     }
     if(grid(row,upperCol) == grid(2,'D')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input =	getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_5();
     }
     
     if(grid(row,upperCol) == grid(2,'E')) 
     {
-	getInputP1(player1,grid,row,upperCol);
+	input =	getInputP1(player1,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player1.getPlayer1Peice_1();
     }
     }
@@ -84,43 +110,70 @@ char Player::selectPosition_2(Player& player2, Grid& grid)
     std::cout << "\nSelect position player 2: ";
     int row {};
     char col {};
+    std::optional<char> abstain {};
+    std::optional<char> input {};
     std::cin >> col >> row;
-    if (clearFailedInputIndex(col,row) || hasUnextractedInput())
+    char upperCol {static_cast<char>(std::toupper(static_cast<unsigned char>(col)))};
+    if (clearFailedInputIndex(upperCol,row) || hasUnextractedInput())
     {
 	std::cout << "Invalid input. Try again.\n";
 	ignoreLine();
 	continue;
     }
-    char upperCol {static_cast<char>(std::toupper(static_cast<unsigned char>(col)))};
     
     if(grid(row,upperCol) == grid(7,'C')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
+	
 	return player2.getPlayer2Peice_1();
     }
     if(grid(row,upperCol) == grid(7,'D')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player2.getPlayer2Peice_2();
     }
     if(grid(row,upperCol) == grid(7,'E')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player2.getPlayer2Peice_3();
     }
     if(grid(row,upperCol) == grid(6,'C')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player2.getPlayer2Peice_4();
     }
     if(grid(row,upperCol) == grid(6,'D')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player2.getPlayer2Peice_5();
     }
     if(grid(row,upperCol) == grid(6,'E')) 
     {
-	getInputP2(player2,grid,row,upperCol);
+	input =	getInputP2(player2,grid,row,upperCol,abstain);
+	if (!input)
+	{
+	    continue;
+	}
 	return player2.getPlayer2Peice_1();
     }
 }

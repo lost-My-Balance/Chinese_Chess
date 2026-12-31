@@ -19,7 +19,7 @@ struct playerMovement{
 };
 
 static const playerMovement direction {};
-std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col)
+std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& upperCol, std::optional<char>& abstain)
 {
     char movePeice {};
     
@@ -35,17 +35,23 @@ std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col)
 	}
 	if(movePeice == 'w' || movePeice == 'W')
 	{
-	    if(grid(row+1,col) == 'X' || grid(row+1,col) == 'O')
+	    if(grid(row+2,upperCol) == 'X'&& grid(row+1,upperCol) == 'X'|| grid(row+2,upperCol) == 'O' &&grid(row+1,upperCol) == 'O' )
 	    {
-		grid(row+2,col) = grid(row,col);
-		grid(row,col) = '.';
+		std::cout << "\nYou cant jump more than one peice.\n";
+		grid.printGrid();
 		return {};
 	    }
-	    else
+	    if(grid(row+1,upperCol) == 'X' || grid(row+1,upperCol) == 'O')
 	    {
-		grid(row+1,col) = grid(row,col);
-		grid(row,col) = '.';
-		return {};
+		grid(row+2,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
+	    }
+	    if(grid(row+1,upperCol) == '.' || grid(row+1,upperCol) == '.')
+	    {
+		grid(row+1,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
 	    }
 		
 	}
@@ -54,7 +60,7 @@ std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& col)
     return {};
 }
 
-std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& col)
+std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& upperCol, std::optional<char>& abstain)
 {
     char movePeice {};
     
@@ -70,17 +76,23 @@ std::optional<char> getInputP2(Player& player2, Grid& grid, int& row, char& col)
 	}
 	if(movePeice == 'w' || movePeice == 'W')
 	{
-	    if(grid(row-1,col) == 'X' || grid(row-1,col) == 'O')
+	    if(grid(row-2,upperCol) == 'X'&& grid(row-1,upperCol) == 'X'|| grid(row-2,upperCol) == 'O' &&grid(row-1,upperCol) == 'O' )
 	    {
-		grid(row-2,col) = grid(row,col);
-		grid(row,col) = '.';
+		std::cout << "\nYou cant jump more than one peice.\n";
+		grid.printGrid();
 		return {};
 	    }
-	    else
+	    if(grid(row-1,upperCol) == 'X' || grid(row-1,upperCol) == 'O')
 	    {
-		grid(row-1,col) = grid(row,col);
-		grid(row,col) = '.';
-		return {};
+		grid(row-2,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
+	    }
+	    if(grid(row-1,upperCol) == '.' || grid(row-1,upperCol) == '.')
+	    {
+		grid(row-1,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
 	    }
 		
 	}
