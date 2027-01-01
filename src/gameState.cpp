@@ -60,13 +60,14 @@ void GameState::gameLoop(Player& player1, Player& player2, Grid& grid)
 {
     while (!WindowShouldClose())
     {
+	grid.selectPeice();
+	grid.movePeice();
 	BeginDrawing();
 	ClearBackground(RAYWHITE);
 
     //player1.selectPosition_1(player1, grid);
     grid.drawGrid();
     //player2.selectPosition_2(player2,grid);
-    grid.drawGrid();
 
     EndDrawing();
     }

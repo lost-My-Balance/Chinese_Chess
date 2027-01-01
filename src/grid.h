@@ -17,7 +17,10 @@ class Grid{
 	const char m_O {'O'};
 	const char* p_m_X {"X"};
 	const char* p_m_O{"O"};
-	bool m_validPosition {true};
+	int m_selectedRow {-1};
+	int m_selectedCol {-1};
+	char m_currentPlayer{'X'};
+	char m_validPosition {'.'};
     public:
 
     inline static Grid7x7 m_grid {{
@@ -37,7 +40,11 @@ class Grid{
 
     void setValidPositions();
 
+    void selectPeice();
+
     char setEmptySpace();
+
+    void movePeice();	
 
     bool hasPeice();
     

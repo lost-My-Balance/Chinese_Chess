@@ -33,6 +33,10 @@ void Grid::drawGrid()
 	    char position {m_grid[row][col]};
 	    int gridOffset_X = offset_X + col * cellSize;
 	    int gridOffset_Y = offset_Y + row * cellSize;
+	    if(row == m_selectedRow && col == m_selectedCol)
+	    {
+		DrawRectangle( gridOffset_X,gridOffset_Y , cellSize,cellSize, YELLOW);
+	    }
 	    if(position  != ' ')
 		DrawRectangleLines( gridOffset_X,gridOffset_Y , cellSize,cellSize, BLACK);
 	    if(position == m_X)
@@ -43,16 +47,97 @@ void Grid::drawGrid()
 	    if(position == m_O)
 	    {
 		DrawText(p_m_O,gridOffset_X + (cellSize - textWidth_O)/2,
-			gridOffset_Y + (cellSize - fontSize)/2,fontSize, RED);
-
+			gridOffset_Y + (cellSize - fontSize)/2,fontSize, BLUE);
 	    }
+	}
+    }
+    if (m_currentPlayer == 'X')
+    {
+	DrawText("Select position player 1",20,20,20,RED);
+    }
+    else
+
+    {
+	DrawText("Select position player 2",20,20,20,RED);
+    }
+}
+
+void Grid::selectPeice()
+{
+    constexpr int cellSize {60};
+    int gridSize {7*cellSize};
+    int offset_X {(GetScreenWidth() - gridSize)/2};
+    int offset_Y {(GetScreenHeight() - gridSize)/2};
+    int mouseX {GetMouseX() - offset_X};
+    int mouseY {GetMouseY() - offset_Y};
+    //integer division to get array index 
+    int col {mouseX/cellSize};
+    int row {mouseY/cellSize};
+
+    if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    {
+
+	if (mouseX < 0 || mouseX >= gridSize || mouseY < 0 || mouseY >= gridSize)
+	{
+	    return;
+	}
+	if (m_grid[row][col] == m_currentPlayer)
+	{
+	    m_selectedRow = row;
+	    m_selectedCol = col;
+
+	    std::cout << "Selected: " << static_cast<char>('A' + col) << row + 1 << '\n';
 	}
     }
 }
 
-Grid7x7 Grid::printGrid()
+void Grid::movePeice()
+{
+    int nextRow {m_selectedRow};
+    int nextCol {m_selectedCol};
+
+    if(m_selectedRow == -1 || m_selectedCol == -1)
     {
-	for (const auto& arow: m_grid)
+	return;
+    }
+    if (IsKeyPressed(KEY_W))
+    {
+	--nextRow;
+	std::cout << "w pressed\n";
+    }
+    else if (IsKeyPressed(KEY_S))
+    {
+        ++nextRow;
+    }
+    else if (IsKeyPressed(KEY_A))
+    {
+	--nextCol;
+    }
+    else if (IsKeyPressed(KEY_D))
+    {
+	++nextCol;
+    }
+    else
+	return;
+    if (nextRow < 0 || nextRow >= 7 || nextCol < 0 || nextCol >= 7)
+    {
+	return;
+    }
+
+    if (m_grid[nextRow][nextCol] != m_validPosition)
+    {
+	return;
+    }
+    m_grid[nextRow][nextCol] = m_grid[m_selectedRow][m_selectedCol];
+    m_grid[m_selectedRow][m_selectedCol] = '.';
+    
+    m_selectedRow = nextRow;
+    m_selectedCol = nextCol;
+}
+
+
+
+Grid7x7 Grid::printGrid() { for (const auto& arow: m_grid)
 	{
 	    for (const auto& placement: arow)
 	    { std::cout << placement << ' ';
