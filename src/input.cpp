@@ -19,9 +19,11 @@ struct playerMovement{
 };
 
 static const playerMovement direction {};
+
 std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& upperCol, std::optional<char>& abstain)
 {
     char movePeice {};
+    int colInt {upperCol- 'A'};
     
     do{
 	std::cout << "\nEnter your move (W to move forward  S to move forward , A to move left, D to move right, or q to abstain move.): \n";
@@ -55,6 +57,29 @@ std::optional<char> getInputP1(Player& player1, Grid& grid, int& row, char& uppe
 	    }
 		
 	}
+	/*if (movePeice == 'a' || movePeice == 'A')
+	{
+	    int colInt {upperCol- 'A'}
+	    if(grid(row+2,upperCol) == 'X'&& grid(row+1,upperCol) == 'X'|| grid(row+2,upperCol) == 'O' &&grid(row+1,upperCol) == 'O' )
+	    {
+		std::cout << "\nYou cant jump more than one peice.\n";
+		grid.printGrid();
+		return {};
+	    }
+	    if(grid(row+1,upperCol) == 'X' || grid(row+1,upperCol) == 'O')
+	    {
+		grid(row+2,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
+	    }
+	    if(grid(row+1,upperCol) == '.' || grid(row+1,upperCol) == '.')
+	    {
+		grid(row+1,upperCol) = grid(row,upperCol);
+		grid(row,upperCol) = '.';
+		return 'w';
+	    }
+	    */
+	
     }
 	while(movePeice != 'q');
     return {};
