@@ -13,11 +13,13 @@ using Grid7x7 =  std::array<std::array<char,8>,8> ;
 
 class Grid{
     private:
-	char m_X {'X'};
-	char m_O {'O'};
+	const char m_X {'X'};
+	const char m_O {'O'};
+	const char* p_m_X {"X"};
+	const char* p_m_O{"O"};
 	bool m_validPosition {true};
     public:
-    
+
     inline static Grid7x7 m_grid {{
 	{' ',' ','.','.','.',' ',' ','1',},
 	{' ',' ','.','.','.',' ',' ','2',},
@@ -44,6 +46,8 @@ class Grid{
 
     Grid7x7 printGrid();
     char& operator()(int row, char col);
+
+    void drawGrid();
 
 };
 

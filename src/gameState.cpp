@@ -1,10 +1,9 @@
 #include <iostream>
 #include <string>
-#include <array>
 #include "player.h"
 #include "gameState.h"
 #include "grid.h"
-#include "input.h"
+#include <raylib.h>
 
 struct Player_1_Position;
 struct Player_2_Position;
@@ -29,22 +28,26 @@ void setPlayer2(Player& player2)
     player2.printPlayerPeice2();
 }
 
-
 void GameState::gameSetup()
 {
+    InitWindow(800,600, "Chinese Chess");
+    SetTargetFPS(60);
+
     Player player1 {};
-    setPlayer1(player1);
+//    setPlayer1(player1);
 
     Player player2 {};
-    setPlayer2(player2);
+ //  setPlayer2(player2);
 
     Grid grid {};
-    grid.setValidPositions();
+  //  grid.setValidPositions();
 
     player1.setPlayerPosition(player1,player2,grid);
-    grid.printGrid();
+    //grid.drawGrid();
 
     gameLoop(player1,player2,grid);
+    
+    
     
 }
 
@@ -55,11 +58,17 @@ void GameState::gameSession()
 }
 void GameState::gameLoop(Player& player1, Player& player2, Grid& grid)
 {
-    while (true)
+    while (!WindowShouldClose())
     {
-    player1.selectPosition_1(player1, grid);
-    grid.printGrid();
-    player2.selectPosition_2(player2,grid);
-    grid.printGrid();
+	BeginDrawing();
+	ClearBackground(RAYWHITE);
+
+    //player1.selectPosition_1(player1, grid);
+    grid.drawGrid();
+    //player2.selectPosition_2(player2,grid);
+    grid.drawGrid();
+
+    EndDrawing();
     }
+    CloseWindow();
 }
