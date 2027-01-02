@@ -17,7 +17,7 @@ void setPlayer1(Player& player1)
     player1.setPlayerName1(playerName);
     player1.printPlayerPeice1();
 }
-
+//print.;etAL
 void setPlayer2(Player& player2)
 {
     std::string playerName {};
@@ -33,19 +33,19 @@ void GameState::gameSetup()
     InitWindow(800,600, "Chinese Chess");
     SetTargetFPS(60);
 
-    Player player1 {};
+    Player socrates {};
 //    setPlayer1(player1);
 
-    Player player2 {};
+    Player plato {};
  //  setPlayer2(player2);
 
     Grid grid {};
   //  grid.setValidPositions();
 
-    player1.setPlayerPosition(player1,player2,grid);
+    socrates.setPlayerPosition(socrates,plato,grid);
     //grid.drawGrid();
 
-    gameLoop(player1,player2,grid);
+    gameLoop(socrates,plato,grid);
     
     
     
@@ -62,11 +62,12 @@ void GameState::gameLoop(Player& player1, Player& player2, Grid& grid)
     {
 	grid.selectPeice();
 	grid.movePeice();
+//	grid.movePeicePlato(plato);
 	BeginDrawing();
 	ClearBackground(RAYWHITE);
 
     //player1.selectPosition_1(player1, grid);
-    grid.drawGrid();
+	grid.drawGrid();
     //player2.selectPosition_2(player2,grid);
 
     EndDrawing();

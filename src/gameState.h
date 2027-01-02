@@ -13,7 +13,7 @@ class GameState{
  public:
      void gameSession();
      void gameSetup();
-     void gameLoop(Player& player1, Player& player2, Grid& grid);
+     void gameLoop(Player& socrates, Player& plato, Grid& grid);
 };
 
 

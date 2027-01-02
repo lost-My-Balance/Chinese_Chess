@@ -51,7 +51,7 @@ void Grid::drawGrid()
 	    }
 	}
     }
-    if (m_currentPlayer == 'X')
+    if (m_currentPlayer == m_X)
     {
 	DrawText("Select position player 1",20,20,20,RED);
     }
@@ -100,12 +100,15 @@ void Grid::movePeice()
     {
 	return;
     }
-    if (IsKeyPressed(KEY_W))
+    if (m_grid[m_selectedRow][m_selectedCol] != m_currentPlayer)
     {
-	--nextRow;
-	std::cout << "w pressed\n";
+	return;
     }
-    else if (IsKeyPressed(KEY_S))
+    if (IsKeyPressed(KEY_W) && m_currentPlayer == m_O || IsKeyPressed(KEY_W) && m_currentPlayer == m_O)
+    {
+        --nextRow;
+    }
+    else if (IsKeyPressed(KEY_S) && m_currentPlayer == m_X)
     {
         ++nextRow;
     }
@@ -119,6 +122,19 @@ void Grid::movePeice()
     }
     else
 	return;
+    //boundary check
+    if (nextRow < 0 || nextRow >= 7 || nextCol < 0 || nextCol >= 7)
+    {
+	return;
+    }
+    int rowDirection {nextRow - m_selectedRow};
+    int colDirection {nextCol - m_selectedCol};
+//extend movement by additional square
+    if(m_grid[nextRow][nextCol] == m_X || m_grid[nextRow][nextCol] == m_O)
+    {
+	nextRow += rowDirection;
+	nextCol += colDirection;
+    }
     if (nextRow < 0 || nextRow >= 7 || nextCol < 0 || nextCol >= 7)
     {
 	return;
@@ -131,8 +147,15 @@ void Grid::movePeice()
     m_grid[nextRow][nextCol] = m_grid[m_selectedRow][m_selectedCol];
     m_grid[m_selectedRow][m_selectedCol] = '.';
     
-    m_selectedRow = nextRow;
-    m_selectedCol = nextCol;
+    m_selectedRow = -1;
+    m_selectedCol = -1;
+
+    if(m_currentPlayer == m_X)
+    {
+	m_currentPlayer = m_O;
+    }
+    else
+	m_currentPlayer = m_X;
 }
 
 
